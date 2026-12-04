@@ -2,31 +2,37 @@
 
 :root {
     --moss-green: #7E8C54;
-    --forest-green: #2E6F40;
-    --leaf-green: #5CA904;
-    --coffee-brown: #762C0A;
     --mustard-yellow: #FFCE1B;
     --bright-orange: #FF991C;
     --azure-blue: #007FFF;
+    --white: #FFFFFF;
 
+}
+
+body {
+    background-color: var(--white);
+
+    margin: 0;
+    padding: 0;
 }
 
 main>.container {
-    padding: 70px 15px 20px;
+    margin: auto;
 }
 
 h1,
-h2 {
-    font-family: "Balsamiq Sans", sans-serif;
-}
-
+h2,
 p,
 span {
     font-family: "Ubuntu", sans-serif;
 }
 
+.header {
+    background-color: var(--moss-green);
+}
+
 .footer {
-    background-color: #f5f5f5;
+    background-color: var(--white);
     font-size: .9em;
     height: 60px;
 }
@@ -39,6 +45,171 @@ span {
 .not-set {
     color: #c55;
     font-style: italic;
+}
+
+.navbar>.container {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-nav {
+    gap: 20px;
+}
+
+.site-index {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+}
+
+.hero {
+    width: 100vw;
+    height: 48vw;
+
+    padding: 120px;
+
+    background-image: url("../images/hero.png");
+    background-size: auto;
+
+    .container {
+        display: flex;
+        flex-direction: column;
+
+
+        h1 {
+            font-size: 96px;
+            width: 400px;
+
+            color: white;
+
+            text-shadow: 0px 0px 10px #505050;
+        }
+
+        span {
+            font-size: 20px;
+            width: 600px;
+
+            color: white;
+        }
+
+        .btns {
+            margin-top: 6em;
+
+            button {
+                width: 240px;
+                height: 50px;
+
+                margin-right: 20px;
+            }
+        }
+    }
+}
+
+.btn-orange {
+    background-color: var(--bright-orange);
+    color: black;
+    border: none;
+
+    transition: .2s;
+    font-family: "Ubuntu", sans-serif;
+
+    &:hover {
+        background-color: var(--mustard-yellow);
+        color: black;
+    }
+
+    &:active {
+        scale: .9;
+        border: none;
+    }
+}
+
+.btn-secondary {
+    background-color: var(--white);
+    color: var(--black);
+
+    border: none;
+
+    transition: .2s;
+
+    &:active {
+        scale: .9;
+    }
+}
+
+.body-content {
+    box-sizing: border-box;
+
+    padding-top: 40px;
+    gap: 40px;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+
+    .card {
+        height: 120px;
+    }
+
+}
+
+.card {
+
+    transition: .2s;
+
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-10px);
+    }
+}
+
+.trails {
+    margin-top: 40px;
+
+    gap: 40px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    .row {
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.call-to-action {
+    display: flex;
+    flex-direction: column;
+
+    margin-top: 40px;
+
+    gap: 40px;
+
+    form {
+        input {
+            width: 500px;
+            margin: 0px;
+        }
+    }
 }
 
 /* add sorting icons to gridview sort links */

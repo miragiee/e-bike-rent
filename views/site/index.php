@@ -2,51 +2,124 @@
 
 /* @var $this yii\web\View */
 
+use yii\helpers\Html;
+use yii\helpers\Url;
+
 $this->title = 'My Yii Application';
 ?>
 <div class="site-index">
 
-    <div class="jumbotron text-center bg-transparent">
-        <h1 class="display-4">Congratulations!</h1>
+    <div class="hero">
 
-        <p class="lead">You have successfully created your Yii-powered application.</p>
+        <div class="container">
+            <h1>Насладитесь природой</h1>
+            <span>Арендуйте электровелосипед и отправляйтесь туда, где слышно лес, а подъёмы становятся частью удовольствия.</span>
 
-        <p><a class="btn btn-lg btn-success" href="http://www.yiiframework.com">Get started with Yii</a></p>
+            <div class="btns">
+                <button type="button" class="btn btn-orange">Выбрать велосипед</button>
+                <button type="button" class="btn btn-secondary">Посмотреть маршруты</button>
+            </div>
+        </div>
+
     </div>
 
     <div class="body-content">
 
-        <div class="row">
-            <div class="col-lg-4">
-                <h2>Heading</h2>
+        <div class="cards">
 
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
+            <h2>Наши преимущества</h2>
 
-                <p><a class="btn btn-outline-secondary" href="http://www.yiiframework.com/doc/">Yii Documentation &raquo;</a></p>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">До 80 км без подзарядки</h5>
+                            <p class="card-text">Заряда хватит на неспешный день в лесу и дорогу обратно.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Всё готово к поездке</h5>
+                            <p class="card-text">Настроим велосипед, выдадим шлем, замок и набор первой помощи.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="col-lg-4">
-                <h2>Heading</h2>
 
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Маршруты без сюрпризов</h5>
+                            <p class="card-text">Поделимся GPX-треком и подскажем лучшие места для остановки.</p>
+                        </div>
+                    </div>
+                </div>
 
-                <p><a class="btn btn-outline-secondary" href="http://www.yiiframework.com/forum/">Yii Forum &raquo;</a></p>
+                <div class="col-sm-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Бережно к тропам</h5>
+                            <p class="card-text">Часть аренды направляем на уборку и поддержку маршрутов.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="col-lg-4">
-                <h2>Heading</h2>
+        </div>
 
-                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et
-                    dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip
-                    ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu
-                    fugiat nulla pariatur.</p>
+        <div class="trails">
 
-                <p><a class="btn btn-outline-secondary" href="http://www.yiiframework.com/extensions/">Yii Extensions &raquo;</a></p>
+            <h2>Популярные маршруты</h2>
+
+            <div class="row">
+                <div class="card" style="width: 21rem;">
+                    <img class="card-img-top" src="<?= Url::to('@web/images/hero.png') ?>" alt="Card image cap">
+                    <div class="card-body">
+                        <h5 class="card-title">Сосновый берег</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        <a href="#" class="btn btn-orange">Подробнее</a>
+                    </div>
+                </div>
+                <div class="card" style="width: 21rem;">
+                    <img class="card-img-top" src="<?= Url::to('@web/images/hero.png') ?>" alt="Card image cap">
+                    <div class="card-body">
+                        <h5 class="card-title">Озёрное кольцо</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        <a href="#" class="btn btn-orange">Подробнее</a>
+                    </div>
+                </div>
+                <div class="card" style="width: 21rem;">
+                    <img class="card-img-top" src="<?= Url::to('@web/images/hero.png') ?>" alt="Card image cap">
+                    <div class="card-body">
+                        <h5 class="card-title">Тропа старых елей</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        <a href="#" class="btn btn-orange">Подробнее</a>
+                    </div>
+                </div>
             </div>
+
+        </div>
+
+        <div class="call-to-action">
+            <div class="text">
+                <h2>Оставьте заявку</h2>
+                <small>И мы поможем вам подобрать велосипед и маршрут</small>
+            </div>
+            <form>
+                <div class="form-group">
+                    <label for="exampleInputEmail1">Адрес почты</label>
+                    <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Enter email">
+                </div>
+                <div class="form-group">
+                    <label for="exampleInputPassword1">Имя</label>
+                    <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                </div>
+                <button type="submit" class="btn btn-orange">Отправить заявку</button>
+            </form>
+
         </div>
 
     </div>
