@@ -45,16 +45,19 @@ $config = [
             ],
         ],
         'db' => $db,
-        
+
         'urlManager' => [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                '/' => 'site/index',
                 'bikes' => 'site/bikes',
-                'trails' => 'site/trails'
+                'trails' => 'site/trails',
+                'about' => 'site/about',
+                'contacts' => 'site/contact',
             ],
         ],
-        
+
     ],
     'params' => $params,
 ];
