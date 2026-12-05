@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Balsamiq+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
 
 :root {
-    --moss-green: #7E8C54;
+    --moss-green: #9faf6d;
     --mustard-yellow: #FFCE1B;
     --bright-orange: #FF991C;
     --azure-blue: #007FFF;
@@ -60,7 +60,11 @@ span {
 }
 
 .header {
-    background-color: var(--moss-green);
+    background-color: rgba(255, 255, 255, 0.938);
+
+    box-sizing: border-box;
+    box-shadow: 0px 0px 10px rgb(184, 184, 184);
+
 }
 
 .footer {
@@ -113,7 +117,7 @@ span {
     width: 100%;
     min-height: 500px;
 
-    border-radius: 5px;
+    border-radius: 40px;
 
     .container {
         display: flex;
@@ -124,8 +128,7 @@ span {
             width: 400px;
 
             color: white;
-
-            text-shadow: 0px 0px 10px #000;
+            text-shadow: 0px 0px 3px #000;
         }
 
         span {
@@ -133,7 +136,7 @@ span {
             width: 600px;
 
             color: white;
-            text-shadow: 0px 0px 10px #000;
+            text-shadow: 0px 0px 3px #000;
         }
 
 
@@ -164,10 +167,12 @@ span {
     button {
         width: 240px;
         height: 50px;
-
-        box-shadow: 0px 0px 10px #000;
     }
 
+}
+
+.btn {
+    border-radius: 30px;
 }
 
 .btn-orange,
@@ -228,6 +233,7 @@ span {
         padding: 8px;
 
         min-height: 170px;
+        
     }
 
 }
@@ -240,6 +246,8 @@ span {
 
     &:hover {
         transform: translateY(-10px);
+        background-color: var(--moss-green);
+        box-shadow: 0px 0px 10px rgb(184, 184, 184);
     }
 }
 

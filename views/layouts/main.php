@@ -34,7 +34,7 @@ AppAsset::register($this);
             'brandLabel' => Yii::$app->name,
             'brandUrl' => Yii::$app->homeUrl,
             'options' => [
-                'class' => 'navbar navbar-expand-xl navbar-dark fixed-top header',
+                'class' => 'navbar navbar-expand-xl navbar-light fixed-top header',
             ],
         ]);
         echo Nav::widget([
