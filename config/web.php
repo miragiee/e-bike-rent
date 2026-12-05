@@ -50,6 +50,8 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                'bikes' => 'site/bikes',
+                'trails' => 'site/trails'
             ],
         ],
         

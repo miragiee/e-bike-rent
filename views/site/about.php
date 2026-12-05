@@ -4,7 +4,7 @@
 
 use yii\helpers\Html;
 
-$this->title = 'About';
+$this->title = 'Как арендовать';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="site-about">
