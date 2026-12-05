@@ -13,7 +13,7 @@ use yii\grid\GridView;
 $this->title = 'Roles';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-<div class="role-index">
+<div class="crud-index">
 
     <h1><?= Html::encode($this->title) ?></h1>
 

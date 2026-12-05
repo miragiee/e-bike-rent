@@ -10,16 +10,36 @@
 }
 
 body {
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+    align-items: center;
+
     background-color: var(--white);
 
     margin: 0;
     padding: 0;
 
+
+
     min-width: 768px;
+}
+
+main {
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: space-between;
+
 }
 
 main>.container {
     margin: auto;
+
 }
 
 h1,
@@ -116,7 +136,8 @@ span {
     }
 }
 
-.btn-orange {
+.btn-orange,
+.btn-success {
     background-color: var(--bright-orange);
     color: black;
     border: none;
@@ -132,6 +153,8 @@ span {
     &:active {
         scale: .9;
         border: none;
+
+        background-color: var(--mustard-yellow);
     }
 }
 
@@ -268,6 +291,29 @@ a.desc:after {
     border-left: 3px solid #eed3d7;
     padding: 10px 20px;
     margin: 0 0 15px 0;
+}
+
+.crud-index,
+[class^="bike-"],
+[class^="bikeStatus-"],
+[class^="bikeType-"],
+[class^="rental-"],
+[class^="rentalStatus-"],
+[class^="role-"],
+[class^="user-"],
+[class*=" bike-"],
+[class*=" bikeStatus-"],
+[class*=" bikeType-"],
+[class*=" rental-"],
+[class*=" rentalStatus-"],
+[class*=" role-"],
+[class*=" user-"] {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 120px;
 }
 
 /* align the logout "link" (button in form) of the navbar */

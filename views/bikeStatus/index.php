@@ -13,7 +13,7 @@ use yii\grid\GridView;
 $this->title = 'Bike Statuses';
 $this->params['breadcrumbs'][] = $this->title;
 ?>
-<div class="bike-status-index">
+<div class="crud-index">
 
     <h1><?= Html::encode($this->title) ?></h1>
 
