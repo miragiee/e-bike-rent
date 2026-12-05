@@ -135,4 +135,21 @@ class SiteController extends Controller
     {
         return $this->render('trails');
     }
+
+    public function actionAjaxLogin()
+    {
+        if (Yii::$app->request->isAjax) {
+            $model = new LoginForm();
+            if ($model->load(Yii::$app->request->post())) {
+                if ($model->login()) {
+                    return $this->goBack();
+                } else {
+                    Yii::$app->response->format = yii\web\Response::FORMAT_JSON;
+                    return \yii\widgets\ActiveForm::validate($model);
+                }
+            }
+        } else {
+            throw new HttpException(404, 'Page not found');
+        }
+    }
 }

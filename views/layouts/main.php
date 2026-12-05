@@ -9,6 +9,7 @@ use yii\bootstrap4\Breadcrumbs;
 use yii\bootstrap4\Html;
 use yii\bootstrap4\Nav;
 use yii\bootstrap4\NavBar;
+use app\widgets\LoginFormWidget;
 
 AppAsset::register($this);
 ?>
@@ -26,7 +27,7 @@ AppAsset::register($this);
 
 <body class="d-flex flex-column h-100">
     <?php $this->beginBody() ?>
-
+    <?= (Yii::$app->user->isGuest ? LoginFormWidget::widget([]) : ''); ?>
     <header>
         <?php
         NavBar::begin([
@@ -44,10 +45,20 @@ AppAsset::register($this);
                 ['label' => 'Маршруты и эко-тропы', 'url' => ['/site/trails']],
                 ['label' => 'Как арендовать', 'url' => ['/site/about']],
                 ['label' => 'Контакты', 'url' => ['/site/contact']],
-                '<button type="button" class="btn btn-orange">Выбрать велосипед</button>'
-
+                Yii::$app->user->isGuest
+                    ? [
+                        'label' => 'Войти',
+                        'url' => '#',
+                        'linkOptions' => [
+                            'class' => 'btn btn-orange',
+                            'data-toggle' => 'modal',
+                            'data-target' => '#login-modal',
+                        ],
+                    ]
+                    : '<li class="nav-item"><button type="button" class="btn btn-orange">Выбрать велосипед</button></li>',
             ],
         ]);
+
         NavBar::end();
         ?>
     </header>
