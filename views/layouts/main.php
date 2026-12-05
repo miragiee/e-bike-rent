@@ -40,8 +40,8 @@ AppAsset::register($this);
             'options' => ['class' => 'navbar-nav'],
             'items' => [
                 ['label' => 'Главная', 'url' => ['/site/index']],
-                ['label' => 'Каталог велосипедов', 'url' => ['/site/about']],
-                ['label' => 'Маршруты и эко-тропы', 'url' => ['/site/about']],
+                ['label' => 'Каталог велосипедов', 'url' => ['/site/bikes']],
+                ['label' => 'Маршруты и эко-тропы', 'url' => ['/site/trails']],
                 ['label' => 'Как арендовать', 'url' => ['/site/about']],
                 ['label' => 'Контакты', 'url' => ['/site/contact']],
                 '<button type="button" class="btn btn-orange">Выбрать велосипед</button>'

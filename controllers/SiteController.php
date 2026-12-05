@@ -125,4 +125,14 @@ class SiteController extends Controller
     {
         return $this->render('about');
     }
+
+    public function actionBikes()
+    {
+        return $this->render('bikes');
+    }
+
+    public function actionTrails()
+    {
+        return $this->render('trails');
+    }
 }
