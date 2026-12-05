@@ -38,13 +38,19 @@ AppAsset::register($this);
             ],
         ]);
         echo Nav::widget([
-            'options' => ['class' => 'navbar-nav'],
+            'options' => ['class' => 'navbar-nav mx-auto w-60 justify-content-around'],
             'items' => [
                 ['label' => 'Главная', 'url' => ['/site/index']],
                 ['label' => 'Каталог велосипедов', 'url' => ['/site/bikes']],
                 ['label' => 'Маршруты и эко-тропы', 'url' => ['/site/trails']],
                 ['label' => 'Как арендовать', 'url' => ['/site/about']],
-                ['label' => 'Контакты', 'url' => ['/site/contact']],
+                ['label' => 'Контакты', 'url' => ['/site/contact']]
+            ],
+        ]);
+
+        echo Nav::widget([
+            'options' => ['class' => 'navbar-nav'],
+            'items' => [
                 Yii::$app->user->isGuest
                     ? [
                         'label' => 'Войти',
