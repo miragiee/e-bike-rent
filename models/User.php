@@ -2,6 +2,7 @@
 
 namespace app\models;
 
+use Override;
 use Yii;
 
 /**
@@ -9,7 +10,7 @@ use Yii;
  *
  * @property int $id
  * @property string $email
- * @property string $password_hash
+ * @property string $password
  * @property string $phone
  * @property int $role_id
  *
@@ -19,6 +20,7 @@ use Yii;
 class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
 {
 
+    public $password;
 
     /**
      * {@inheritdoc}
@@ -34,11 +36,11 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
     public function rules()
     {
         return [
-            [['email', 'password_hash', 'phone', 'role_id'], 'required'],
-            [['role_id'], 'integer'],
-            [['email', 'password_hash'], 'string', 'max' => 255],
-            [['phone'], 'string', 'max' => 20],
-            [['email'], 'unique'],
+            [['email', 'password'], 'required'],
+            ['email', 'email'],
+            ['email', 'unique'],
+            ['phone', 'string', 'max' => 20],
+            ['password', 'string', 'min' => 6],
             [['role_id'], 'exist', 'skipOnError' => true, 'targetClass' => Role::class, 'targetAttribute' => ['role_id' => 'id']],
         ];
     }
@@ -51,9 +53,9 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
         return [
             'id' => 'ID',
             'email' => 'Email',
-            'password_hash' => 'Password Hash',
-            'phone' => 'Phone',
-            'role_id' => 'Role ID',
+            'password' => 'Пароль',
+            'phone' => 'Телефон',
+            'role_id' => 'Роль',
         ];
     }
 
@@ -128,6 +130,19 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
         return false;
     }
 
+    #[Override]
+    public function beforeSave($insert)
+    {
+        if (!parent::beforeSave($insert)) {
+            return false;
+        }
+        if (!empty($this->password)) {
+            $this->password_hash = Yii::$app->security->generatePasswordHash($this->password);
+        }
+
+        return true;
+    }
+
     /**
      * Validates password
      *
@@ -136,8 +151,10 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
      */
     public function validatePassword($password)
     {
-        return $this->password_hash === $password;
-        // return Yii::$app->security->validatePassword($password, $this->password_hash);
+        if (empty($this->password_hash)) {
+            return false;
+        }
+        return Yii::$app->security->validatePassword($password, $this->password_hash);
     }
 
     public function actionLogout()
@@ -146,6 +163,4 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
 
         return $this->goHome();
     }
-
-    
 }

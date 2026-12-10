@@ -17,7 +17,7 @@ class m261205_093125_create_user_table extends Migration
             'email' => $this->string(255)->unique(),
             'password_hash' => $this->string(255),
             'phone' => $this->string(20),
-            'role_id' => $this->integer()->notNull(),
+            'role_id' => $this->integer()->notNull()->defaultValue(1),
 
         ]);
 
@@ -42,13 +42,13 @@ class m261205_093125_create_user_table extends Migration
                 'admin@example.com',
                 Yii::$app->security->generatePasswordHash('admin123'),
                 '+79990000001',
-                1, // Админ
+                2, // Админ
             ],
             [
                 'client@example.com',
                 Yii::$app->security->generatePasswordHash('client123'),
                 '+79990000002',
-                2, // Клиент
+                1, // Клиент
             ],
         ]);
     }
