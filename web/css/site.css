@@ -68,9 +68,19 @@ span {
 }
 
 .footer {
+    display: flex;
+    flex-direction: row;
+
+    justify-content: center;
+    align-items: center;
+
     background-color: var(--white);
-    font-size: .9em;
-    height: 60px;
+
+    box-sizing: border-box;
+    box-shadow: 0px 0px 10px rgb(184, 184, 184);
+
+    font-size: 12px;
+    height: 240px;
 }
 
 .footer>.container {
@@ -220,7 +230,7 @@ span {
         scale: .9;
     }
 
-    &:hover{
+    &:hover {
         background-color: #a94442;
         color: var(--white);
         border: 1px solid var(--white);
@@ -233,6 +243,19 @@ span {
 
     padding-top: 40px;
     gap: 40px;
+}
+
+.card {
+
+    transition: .2s;
+
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-10px);
+        background-color: var(--moss-green);
+        box-shadow: 0px 0px 10px rgb(184, 184, 184);
+    }
 }
 
 .cards {
@@ -251,22 +274,9 @@ span {
         padding: 8px;
 
         min-height: 170px;
-        
+
     }
 
-}
-
-.card {
-
-    transition: .2s;
-
-    cursor: pointer;
-
-    &:hover {
-        transform: translateY(-10px);
-        background-color: var(--moss-green);
-        box-shadow: 0px 0px 10px rgb(184, 184, 184);
-    }
 }
 
 .trails {
@@ -309,6 +319,26 @@ span {
             width: 500px;
             margin: 0px;
         }
+    }
+}
+
+.bikes {
+    display: flex;
+    flex-direction: row;
+
+    width: 100%;
+
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 40px;
+    row-gap: 40px;
+
+    .card {
+        display: flex;
+        flex-direction: column;
     }
 }
 

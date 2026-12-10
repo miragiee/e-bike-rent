@@ -52,7 +52,7 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
     {
         return [
             'id' => 'ID',
-            'email' => 'Email',
+            'email' => 'Почта',
             'password' => 'Пароль',
             'phone' => 'Телефон',
             'role_id' => 'Роль',
