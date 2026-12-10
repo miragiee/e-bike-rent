@@ -92,7 +92,7 @@ span {
 }
 
 .navbar-nav {
-    gap: 20px;
+    gap: 10px;
 }
 
 .site-index {
@@ -199,7 +199,7 @@ span {
 
 .btn-secondary {
     background-color: var(--white);
-    color: var(--black);
+    color: black;
 
     border: none;
 
@@ -209,6 +209,24 @@ span {
         scale: .9;
     }
 }
+
+.btn-logout {
+    backdrop-filter: var(--white);
+    color: black;
+
+    border: 1px solid gray;
+
+    &:active {
+        scale: .9;
+    }
+
+    &:hover{
+        background-color: #a94442;
+        color: var(--white);
+        border: 1px solid var(--white);
+    }
+}
+
 
 .body-content {
     box-sizing: border-box;

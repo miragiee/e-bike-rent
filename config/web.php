@@ -55,6 +55,7 @@ $config = [
                 'trails' => 'site/trails',
                 'about' => 'site/about',
                 'contacts' => 'site/contact',
+                'logout' => 'site/logout',
             ],
         ],
 

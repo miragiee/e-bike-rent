@@ -25,6 +25,9 @@ echo $form->field($model, 'rememberMe')->checkbox()->label("Запомнить �
 <div>
    Если вы забыли пароль, вы можете <?= Html::a('сбросить его', ['site/request-password-reset']) ?>.
 </div>
+<div>
+    Если у вас нет аккаунта, вы можете <?= Html::a('зарегистрироваться', ['user/create']) ?>.
+</div>
 <div class="form-group">
     <div class="text-right">
 

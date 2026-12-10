@@ -50,9 +50,9 @@ AppAsset::register($this);
 
         echo Nav::widget([
             'options' => ['class' => 'navbar-nav'],
-            'items' => [
-                Yii::$app->user->isGuest
-                    ? [
+            'items' => Yii::$app->user->isGuest
+                ? [
+                    [
                         'label' => 'Войти',
                         'url' => '#',
                         'linkOptions' => [
@@ -60,10 +60,27 @@ AppAsset::register($this);
                             'data-toggle' => 'modal',
                             'data-target' => '#login-modal',
                         ],
-                    ]
-                    : '<li class="nav-item"><button type="button" class="btn btn-orange">Выбрать велосипед</button></li>',
-            ],
+                    ],
+                ]
+                : [
+                    [
+                        'label' => 'Выбрать велосипед',
+                        'url' => ['/site/bikes'],
+                        'linkOptions' => [
+                            'class' => 'btn btn-orange',
+                        ],
+                    ],
+                    '<li class="nav-item">'
+                        . Html::beginForm(['/site/logout'], 'post')
+                        . Html::submitButton(
+                            'Выйти',
+                            ['class' => 'btn btn-logout']
+                        )
+                        . Html::endForm()
+                        . '</li>',
+                ],
         ]);
+
 
         NavBar::end();
         ?>
