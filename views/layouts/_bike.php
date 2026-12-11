@@ -20,6 +20,6 @@ use yii\helpers\Url;
             <span><?= Html::encode($model->status->status ?? 'Не указан') ?></span>
         </div>
         </p>
-        <?= Html::a('Подробнее', ['/bike/view', 'id' => $model->id], ['class' => 'btn btn-orange']) ?>
+        <?= Html::a('Арендовать', ['/rental/create', 'bike_id' => $model->id], ['class' => 'btn btn-orange']) ?>
     </div>
 </div>

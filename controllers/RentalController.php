@@ -81,13 +81,17 @@ class RentalController extends Controller
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return string|\yii\web\Response
      */
-    public function actionCreate()
+    public function actionCreate($bike_id = null)
     {
         $model = new Rental();
 
         if (!Yii::$app->user->identity->isAdmin()) {
             $model->user_id = Yii::$app->user->id;
             $model->status_id = 1;
+        }
+
+        if ($bike_id !== null) {
+            $model->bike_id = $bike_id;
         }
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
