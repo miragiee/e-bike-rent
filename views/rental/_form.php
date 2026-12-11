@@ -16,20 +16,21 @@ use yii\widgets\ActiveForm;
 
     <?php $form = ActiveForm::begin(); ?>
 
-    <?= $form->field($model, 'user_id')->dropDownList(
-        $users,
-        ['prompt' => 'Выберите пользователя']
-    )->label('Пользователь') ?>
+    <?php if (Yii::$app->user->identity->isAdmin()): ?>
+        <?= $form->field($model, 'user_id')->dropDownList($users, ['prompt' => 'Выберите пользователя'])->label('Пользователь') ?>
+    <?php endif; ?>
 
     <?= $form->field($model, 'bike_id')->dropDownList(
         $bikes,
         ['prompt' => 'Выберите велосипед']
     )->label('Электровелосипед') ?>
 
-    <?= $form->field($model, 'status_id')->dropDownList(
-        $statuses,
-        ['prompt' => 'Выберите статус']
-    )->label('Статус аренды') ?>
+    <?php if (Yii::$app->user->identity->isAdmin()): ?>
+        <?= $form->field($model, 'status_id')->dropDownList(
+            $statuses,
+            ['prompt' => 'Выберите статус']
+        )->label('Статус аренды') ?>
+    <?php endif; ?>
 
     <?= $form->field($model, 'start_time')->input('datetime-local')->label('Начало аренды') ?>
 

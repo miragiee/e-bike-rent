@@ -163,4 +163,8 @@ class User extends \yii\db\ActiveRecord implements \yii\web\IdentityInterface
 
         return $this->goHome();
     }
+
+    public function isAdmin() {
+        return $this->role_id == 2;
+    }
 }

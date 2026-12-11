@@ -43,7 +43,7 @@ AppAsset::register($this);
                 ['label' => 'Главная', 'url' => ['/site/index']],
                 ['label' => 'Каталог велосипедов', 'url' => ['/site/bikes']],
                 ['label' => 'Маршруты и эко-тропы', 'url' => ['/site/trails']],
-                ['label' => 'Как арендовать', 'url' => ['/site/about']],
+                ['label' => 'Заявки', 'url' => ['/rental']],
                 ['label' => 'Контакты', 'url' => ['/site/contact']]
             ],
         ]);
