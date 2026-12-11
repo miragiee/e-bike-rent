@@ -6,9 +6,8 @@ use yii\widgets\ActiveForm;
 /** @var yii\web\View $this */
 /** @var app\models\Bike $model */
 /** @var yii\widgets\ActiveForm $form */
-/** @var yii\web\View $this */
 /** @var app\models\Rental $model */
-/** @var yii\widgets\ActiveForm $form */
+
 /** @var array $bikes */
 /** @var array $statuses */
 /** @var array $types */

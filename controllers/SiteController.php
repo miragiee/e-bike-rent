@@ -9,6 +9,7 @@ use yii\web\Response;
 use yii\filters\VerbFilter;
 use app\models\LoginForm;
 use app\models\ContactForm;
+use app\models\Bike;
 
 class SiteController extends Controller
 {
@@ -128,7 +129,11 @@ class SiteController extends Controller
 
     public function actionBikes()
     {
-        return $this->render('bikes');
+        $bikes = Bike::find()->all();
+
+        return $this->render('bikes', [
+            'bikes' => $bikes,
+        ]);
     }
 
     public function actionTrails()

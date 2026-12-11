@@ -53,11 +53,11 @@ class m261205_093452_create_bike_table extends Migration
         );
 
         $this->batchInsert('{{%bike}}', ['name', 'type_id', 'status_id', 'image'], [
-            ['Xiaomi Mi Smart Electric Folding Bike', 1, 1, '/uploads/bikes/xiaomi-folding.jpg'],
-            ['Kugoo Kirin V1', 1, 1, '/uploads/bikes/kugoo-v1.jpg'],
-            ['Minako V8 Pro (Курьерский)', 2, 2, '/uploads/bikes/minako-v8.jpg'],
-            ['Wenbox Monster Pro', 2, 1, '/uploads/bikes/wenbox-monster.jpg'],
-            ['Cube Reaction Hybrid Pro 500', 3, 2, '/uploads/bikes/cube-hybrid.jpg'],
+            ['Xiaomi Mi Smart Electric Folding Bike', 1, 1, '@web/images/hero.png'],
+            ['Kugoo Kirin V1', 1, 1, '@web/images/kirin.jpg'],
+            ['Minako V8 Pro (Курьерский)', 2, 2, '@web/images/minako.jpg'],
+            ['Wenbox Monster Pro', 2, 1, '@web/images/wenbox.jpg'],
+            ['Cube Reaction Hybrid Pro 500', 3, 2, '@web/images/cube.jpg'],
         ]);
     }
 

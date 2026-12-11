@@ -2,14 +2,17 @@
 
 use yii\helpers\Html;
 
-$this->title = 'Велосипеды';
+/** @var yii\web\View $this */
+/** @var app\models\Bike[] $bikes */
 
+$this->title = 'Велосипеды';
 ?>
 
 <div class="bikes">
-    <?php for ($i = 1; $i <= 10; $i++): ?>
+    <?php foreach ($bikes as $index => $bike): ?>
         <?= $this->render('../layouts/_bike', [
-            'index' => $i,
+            'model' => $bike,
+            'index' => $index,
         ]) ?>
-    <?php endfor; ?>
+    <?php endforeach; ?>
 </div>
