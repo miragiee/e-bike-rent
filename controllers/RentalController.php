@@ -2,11 +2,16 @@
 
 namespace app\controllers;
 
+use app\models\Bike;
 use app\models\Rental;
 use app\models\RentalSearch;
+use app\models\RentalStatus;
+use app\models\User;
+use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\helpers\ArrayHelper;
 
 /**
  * RentalController implements the CRUD actions for Rental model.
@@ -69,16 +74,16 @@ class RentalController extends Controller
     {
         $model = new Rental();
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
-                return $this->redirect(['view', 'id' => $model->id]);
-            }
-        } else {
-            $model->loadDefaultValues();
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+            Yii::$app->session->setFlash('success', 'Заявка на аренду успешно создана.');
+            return $this->redirect(['view', 'id' => $model->id]);
         }
 
         return $this->render('create', [
             'model' => $model,
+            'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
+            'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
+            'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
         ]);
     }
 
@@ -99,6 +104,9 @@ class RentalController extends Controller
 
         return $this->render('update', [
             'model' => $model,
+            'bikes' => ArrayHelper::map(Bike::find()->all(), 'id', 'name'),
+            'statuses' => ArrayHelper::map(RentalStatus::find()->all(), 'id', 'status'),
+            'users' => ArrayHelper::map(User::find()->all(), 'id', 'email'),
         ]);
     }
 

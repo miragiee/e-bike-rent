@@ -2,11 +2,13 @@
 
 namespace app\controllers;
 
+use app\models\Role;
 use app\models\User;
 use app\models\UserSearch;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
+use yii\helpers\ArrayHelper;
 
 /**
  * UserController implements the CRUD actions for User model.
@@ -79,6 +81,7 @@ class UserController extends Controller
 
         return $this->render('create', [
             'model' => $model,
+            'roles' => ArrayHelper::map(Role::find()->all(), 'id', 'name'),
         ]);
     }
 

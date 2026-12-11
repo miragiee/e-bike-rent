@@ -31,7 +31,9 @@ $this->params['breadcrumbs'][] = $this->title;
         'attributes' => [
             'id',
             'user_id',
-            'bike_id',
+            ['attribute' => 'bike_id', 'value' => function ($model) {
+                return $model->bike->name;
+            }],
             'start_time',
             'end_time',
             'status_id',

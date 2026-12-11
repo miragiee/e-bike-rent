@@ -6,6 +6,12 @@ use yii\widgets\ActiveForm;
 /** @var yii\web\View $this */
 /** @var app\models\Bike $model */
 /** @var yii\widgets\ActiveForm $form */
+/** @var yii\web\View $this */
+/** @var app\models\Rental $model */
+/** @var yii\widgets\ActiveForm $form */
+/** @var array $bikes */
+/** @var array $statuses */
+/** @var array $types */
 ?>
 
 <div class="bike-form">
@@ -14,9 +20,15 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'name')->textInput(['maxlength' => true]) ?>
 
-    <?= $form->field($model, 'type_id')->textInput() ?>
+    <?= $form->field($model, 'type_id')->dropDownList(
+        $types,
+        ['prompt' => 'Выберите тип']
+    )->label('Тип электровелосипеда') ?>
 
-    <?= $form->field($model, 'status_id')->textInput() ?>
+    <?= $form->field($model, 'status_id')->dropDownList(
+        $statuses,
+        ['prompt' => 'Выберите статус']
+    )->label('Статус велосипеда') ?>
 
     <?= $form->field($model, 'image')->textInput(['maxlength' => true]) ?>
 

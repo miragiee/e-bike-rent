@@ -6,11 +6,14 @@ use yii\widgets\ActiveForm;
 /** @var yii\web\View $this */
 /** @var app\models\User $model */
 /** @var yii\widgets\ActiveForm $form */
+/** @var array $roles */
 ?>
 
 <div class="user-form">
 
     <?php $form = ActiveForm::begin(); ?>
+
+    <?= $form->field($model, 'role_id')->dropDownList($roles, ['prompt' => 'Выберите роль'])->label('Роль') ?>
 
     <?= $form->field($model, 'email')->textInput(['maxlength' => true])->label('Введите почту') ?>
 

@@ -4,6 +4,9 @@ use yii\helpers\Html;
 
 /** @var yii\web\View $this */
 /** @var app\models\Rental $model */
+/** @var array $bikes */
+/** @var array $statuses */
+/** @var array $users */
 
 $this->title = 'Update Rental: ' . $model->id;
 $this->params['breadcrumbs'][] = ['label' => 'Rentals', 'url' => ['index']];
@@ -16,6 +19,9 @@ $this->params['breadcrumbs'][] = 'Update';
 
     <?= $this->render('_form', [
         'model' => $model,
+        'bikes' => $bikes,
+        'statuses' => $statuses,
+        'users' => $users,
     ]) ?>
 
 </div>

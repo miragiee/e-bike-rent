@@ -21,7 +21,8 @@ $this->params['breadcrumbs'][] = $this->title;
         <?= Html::a('Create Rental', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
 
-    <?php // echo $this->render('_search', ['model' => $searchModel]); ?>
+    <?php // echo $this->render('_search', ['model' => $searchModel]); 
+    ?>
 
     <?= GridView::widget([
         'dataProvider' => $dataProvider,
@@ -30,16 +31,34 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'user_id',
-            'bike_id',
+            [
+                'attribute' => 'user_id',
+                'label' => 'Пользователь',
+                'value' => function($model) {
+                    return $model->user->email;
+                }
+            ],
+            [
+                'attribute' => 'bike_id',
+                'label' => 'Велосипед',
+                'value' => function ($model) {
+                    return $model->bike->name;
+                }
+            ],
             'start_time',
             'end_time',
-            //'status_id',
+            [
+                'attribute' => 'status_id',
+                'label' => 'Статус',
+                'value' => function($model) {
+                    return $model->status->status;
+                }
+            ],
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Rental $model, $key, $index, $column) {
                     return Url::toRoute([$action, 'id' => $model->id]);
-                 }
+                }
             ],
         ],
     ]); ?>

@@ -1,9 +1,17 @@
 <?php
 
 use yii\helpers\Html;
+use yii\helpers\ArrayHelper;
+use app\models\Bike;
+use app\models\RentalStatus;
+use app\models\User;
+
 
 /** @var yii\web\View $this */
 /** @var app\models\Rental $model */
+/** @var array $bikes */
+/** @var array $statuses */
+/** @var array $users */
 
 $this->title = 'Create Rental';
 $this->params['breadcrumbs'][] = ['label' => 'Rentals', 'url' => ['index']];
@@ -15,6 +23,9 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?= $this->render('_form', [
         'model' => $model,
+        'bikes' => $bikes,
+        'statuses' => $statuses,
+        'users' => $users,
     ]) ?>
 
 </div>
