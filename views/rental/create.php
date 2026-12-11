@@ -13,7 +13,7 @@ use app\models\User;
 /** @var array $statuses */
 /** @var array $users */
 
-$this->title = 'Create Rental';
+$this->title = 'Оформить аренду';
 $this->params['breadcrumbs'][] = ['label' => 'Rentals', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
