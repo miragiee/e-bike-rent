@@ -35,9 +35,17 @@ class RentalController extends Controller
                         'roles' => ['@'],
                     ],
                 ],
+                'denyCallback' => function ($rule, $action) {
+                    if (Yii::$app->user->isGuest) {
+                        Yii::$app->session->setFlash('showLoginModal', true);
+                        return $this->redirect(Yii::$app->request->referrer ?: Yii::$app->homeUrl);
+                    }
+                    throw new ForbiddenHttpException('У вас нет доступа к этой странице.');
+                },
             ],
         ];
     }
+
 
     /**
      * Lists all Rental models.

@@ -97,13 +97,18 @@ AppAsset::register($this);
         <div class="container">
             <p class="float-left">
                 &copy; Электровелик <?= date('Y') ?>
-                <br>100% не скаммерский сайт!!! Без вирусов и регистрации!!!!!!!!!!!!!! 
+                <br>100% не скаммерский сайт!!! Без вирусов и регистрации!!!!!!!!!!!!!!
             </p>
             <p class="float-right"><?= Yii::powered() ?></p>
         </div>
     </footer>
 
     <?php $this->endBody() ?>
+
+    <?php if (Yii::$app->session->hasFlash('showLoginModal')): ?>
+        <?php $this->registerJs("$('#login-modal').modal('show');"); ?>
+    <?php endif; ?>
+
 </body>
 
 </html>
