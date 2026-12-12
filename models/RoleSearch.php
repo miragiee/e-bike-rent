@@ -18,7 +18,7 @@ class RoleSearch extends Role
     {
         return [
             [['id'], 'integer'],
-            [['title'], 'safe'],
+            [['name'], 'safe'],
         ];
     }
 
@@ -62,7 +62,7 @@ class RoleSearch extends Role
             'id' => $this->id,
         ]);
 
-        $query->andFilterWhere(['like', 'title', $this->title]);
+        $query->andFilterWhere(['like', 'name', $this->name]);
 
         return $dataProvider;
     }

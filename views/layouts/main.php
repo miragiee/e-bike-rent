@@ -15,7 +15,7 @@ AppAsset::register($this);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100">
+<html lang="<?= Yii::$app->language ?>">
 
 <head>
     <meta charset="<?= Yii::$app->charset ?>">
@@ -25,7 +25,7 @@ AppAsset::register($this);
     <?php $this->head() ?>
 </head>
 
-<body class="d-flex flex-column h-100">
+<body class="d-flex flex-column">
     <?php $this->beginBody() ?>
     <?= (Yii::$app->user->isGuest ? LoginFormWidget::widget([]) : ''); ?>
     <header>
@@ -37,15 +37,26 @@ AppAsset::register($this);
                 'class' => 'navbar navbar-expand-xl navbar-light fixed-top header',
             ],
         ]);
+
         echo Nav::widget([
             'options' => ['class' => 'navbar-nav mx-auto w-60 justify-content-around'],
             'items' => [
                 ['label' => 'Главная', 'url' => ['/site/index']],
                 ['label' => 'Каталог велосипедов', 'url' => ['/site/bikes']],
-                ['label' => 'Маршруты и эко-тропы', 'url' => ['/site/trails']],
-                ['label' => 'Заявки', 'url' => ['/rental']],
-                ['label' => 'Контакты', 'url' => ['/site/contact']]
+                ['label' => 'Заявки', 'url' => ['/rental']]
             ],
+        ]);
+
+        echo Nav::widget([
+            'options' => ['class' => 'navbar-nav'],
+            'items' => !Yii::$app->user->isGuest && Yii::$app->user->identity->isAdmin() ? [
+                [
+                    'label' => 'Админ-панель',
+                    'url' => ['/admin/index'], 
+                ]
+            ]
+            : []
+
         ]);
 
         echo Nav::widget([
@@ -89,11 +100,18 @@ AppAsset::register($this);
     <main role="main" class="flex-shrink-0">
         <div class="container">
             <?= Alert::widget() ?>
+            <?php foreach (Yii::$app->session->getAllFlashes() as $type => $messages): ?>
+                <?php foreach ($messages as $message): ?>
+                    <div class="alert alert-<?= $type === 'error' ? 'danger' : 'success' ?>">
+                        <?= Html::encode($message) ?>
+                    </div>
+                <?php endforeach; ?>
+            <?php endforeach; ?>
             <?= $content ?>
         </div>
     </main>
 
-    <footer class="footer mt-auto py-3 text-muted">
+    <footer class="footer py-3 text-muted">
         <div class="container">
             <p class="float-left">
                 &copy; Электровелик <?= date('Y') ?>

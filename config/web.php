@@ -56,6 +56,7 @@ $config = [
                 'about' => 'site/about',
                 'contacts' => 'site/contact',
                 'logout' => 'site/logout',
+                'types' => '/bikeType/index'
             ],
         ],
 

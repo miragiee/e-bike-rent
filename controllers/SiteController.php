@@ -157,4 +157,8 @@ class SiteController extends Controller
             throw new HttpException(404, 'Page not found');
         }
     }
+
+    public function adtionBikeType() {
+        return $this->render('types');
+    }
 }

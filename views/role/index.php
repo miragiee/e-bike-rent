@@ -30,7 +30,7 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'title',
+            'name',
             [
                 'class' => ActionColumn::className(),
                 'urlCreator' => function ($action, Role $model, $key, $index, $column) {

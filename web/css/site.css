@@ -13,6 +13,7 @@ html {
     scrollbar-gutter: stable;
 }
 
+header,
 .header,
 main,
 .footer {
@@ -24,7 +25,6 @@ body {
     display: flex;
     flex-direction: column;
 
-    justify-content: space-between;
     align-items: center;
 
     background-color: var(--white);
@@ -32,9 +32,8 @@ body {
     margin: 0;
     padding: 0;
 
-    gap: 120px;
-
     min-width: 768px;
+    min-height: 100vh;
 }
 
 main {
@@ -44,6 +43,11 @@ main {
 
     align-items: center;
     justify-content: space-between;
+
+    flex: 1 0 auto;
+
+    padding-top: 100px;
+    padding-bottom: 120px;
 
 }
 
@@ -71,16 +75,14 @@ span {
     display: flex;
     flex-direction: row;
 
-    justify-content: center;
-    align-items: center;
-
     background-color: var(--white);
 
     box-sizing: border-box;
     box-shadow: 0px 0px 10px rgb(184, 184, 184);
 
     font-size: 12px;
-    height: 240px;
+
+
 }
 
 .footer>.container {
