@@ -10,6 +10,8 @@ use yii\filters\VerbFilter;
 use app\models\LoginForm;
 use app\models\ContactForm;
 use app\models\Bike;
+use yii\web\HttpException;
+
 
 class SiteController extends Controller
 {
@@ -158,7 +160,8 @@ class SiteController extends Controller
         }
     }
 
-    public function adtionBikeType() {
+    public function adtionBikeType()
+    {
         return $this->render('types');
     }
 }
