@@ -10,7 +10,7 @@ use app\models\BikeStatus;
 /** @var array $types */
 /** @var array $statuses */
 
-$this->title = 'Create Bike';
+$this->title = 'Добавить велосипед';
 $this->params['breadcrumbs'][] = ['label' => 'Bikes', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>

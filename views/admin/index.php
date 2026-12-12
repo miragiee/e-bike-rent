@@ -8,8 +8,8 @@ $this->title = 'Админ Панель';
 ?>
 
 <div class="admin-index">
-    <h1></h1>
-    <p></p>
+    <h1><?= Html::encode($this->title) ?></h1>
+    <p>Выберите раздел</p>
     <div class="row">
         <div class="col-md-4 mb-3">
             <?= Html::a('Заявки на аренду', ['/rental/index'], ['class' => 'btn btn-orange btn-lg w-100']) ?>

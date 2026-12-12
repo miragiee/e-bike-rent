@@ -18,7 +18,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
-        <?= Html::a('Create Role', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Добавить роль', ['create'], ['class' => 'btn btn-orange']) ?>
     </p>
 
     <?php // echo $this->render('_search', ['model' => $searchModel]); ?>

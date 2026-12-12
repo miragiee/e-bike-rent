@@ -10,7 +10,7 @@ use app\models\BikeStatus;
 /** @var array $types */
 /** @var array $statuses */
 
-$this->title = 'Update Bike: ' . $model->name;
+$this->title = 'Обновить информацию: ' . $model->name;
 $this->params['breadcrumbs'][] = ['label' => 'Bikes', 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->name, 'url' => ['view', 'id' => $model->id]];
 $this->params['breadcrumbs'][] = 'Update';

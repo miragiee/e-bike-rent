@@ -5,7 +5,7 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var app\models\RentalStatus $model */
 
-$this->title = 'Create Rental Status';
+$this->title = 'Добавить статус';
 $this->params['breadcrumbs'][] = ['label' => 'Rental Statuses', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>

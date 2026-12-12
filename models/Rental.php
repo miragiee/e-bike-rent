@@ -52,11 +52,11 @@ class Rental extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'user_id' => 'User ID',
-            'bike_id' => 'Bike ID',
-            'start_time' => 'Start Time',
-            'end_time' => 'End Time',
-            'status_id' => 'Status ID',
+            'user_id' => 'Пользователь',
+            'bike_id' => 'Велосипед',
+            'start_time' => 'Дата начала аренды',
+            'end_time' => 'Дата конца аренды',
+            'status_id' => 'Статус аренды',
         ];
     }
 

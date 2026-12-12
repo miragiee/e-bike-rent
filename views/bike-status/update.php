@@ -5,7 +5,7 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var app\models\BikeStatus $model */
 
-$this->title = 'Update Bike Status: ' . $model->id;
+$this->title = 'Обновить информацию: ' . $model->id;
 $this->params['breadcrumbs'][] = ['label' => 'Bike Statuses', 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
 $this->params['breadcrumbs'][] = 'Update';

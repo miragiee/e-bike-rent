@@ -21,7 +21,7 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'phone')->textInput(['maxlength' => true])->label('Введите номер телефона') ?>
     <div class="form-group">
-        <?= Html::submitButton('Создать аккаунт', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton('Создать аккаунт', ['class' => 'btn btn-orange']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

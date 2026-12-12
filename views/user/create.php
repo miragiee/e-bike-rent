@@ -7,7 +7,7 @@ use yii\helpers\Html;
 /** @var app\models\User $model */
 /** @var array $roles */
 
-$this->title = 'Create User';
+$this->title = 'Регистрация';
 $this->params['breadcrumbs'][] = ['label' => 'Users', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
