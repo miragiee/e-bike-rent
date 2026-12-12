@@ -6,7 +6,6 @@
     --bright-orange: #FF991C;
     --azure-blue: #007FFF;
     --white: #FFFFFF;
-
 }
 
 html {
@@ -20,40 +19,41 @@ main,
     width: 100%;
 }
 
-body {
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 15px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
 
+body {
     display: flex;
     flex-direction: column;
-
     align-items: center;
-
     background-color: var(--white);
-
     margin: 0;
     padding: 0;
-
-    min-width: 768px;
+    width: 100%;
+    min-width: 320px;
     min-height: 100vh;
+    animation: fadeIn 0.6s ease-in-out;
 }
 
 main {
-
     display: flex;
     flex-direction: column;
-
     align-items: center;
     justify-content: space-between;
-
     flex: 1 0 auto;
-
     padding-top: 100px;
     padding-bottom: 120px;
-
+    width: 100%;
 }
 
 main>.container {
     margin: auto;
-
+    width: 100%;
 }
 
 h1,
@@ -65,29 +65,31 @@ span {
 
 .header {
     background-color: rgba(255, 255, 255, 0.938);
-
     box-sizing: border-box;
     box-shadow: 0px 0px 10px rgb(184, 184, 184);
-
+    width: 100%;
 }
 
 .footer {
     display: flex;
     flex-direction: row;
-
+    flex-wrap: wrap;
     background-color: var(--white);
-
     box-sizing: border-box;
     box-shadow: 0px 0px 10px rgb(184, 184, 184);
-
     font-size: 12px;
-
-
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
 }
 
 .footer>.container {
     padding-right: 15px;
     padding-left: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
 }
 
 .not-set {
@@ -98,19 +100,21 @@ span {
 .navbar>.container {
     display: flex;
     flex-direction: row;
-
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .navbar-nav {
+    display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .site-index {
     display: flex;
     flex-direction: column;
-
     align-items: center;
 }
 
@@ -123,64 +127,63 @@ span {
     position: relative;
     overflow: hidden;
     isolation: isolate;
-
     padding: 20px;
-
     width: 100%;
     min-height: 500px;
-
     border-radius: 40px;
+    box-sizing: border-box;
 
-    .container {
+    & .container {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
 
-        h1 {
-            font-size: 96px;
-            width: 400px;
-
+        & h1 {
+            font-size: clamp(36px, 8vw, 96px);
+            width: 100%;
+            max-width: 600px;
             color: white;
             text-shadow: 0px 0px 3px #000;
+            word-wrap: break-word;
+            line-height: 1.1;
+            margin: 0 0 10px 0;
         }
 
-        span {
-            font-size: 20px;
-            width: 600px;
-
+        & span {
+            font-size: clamp(16px, 4vw, 20px);
+            width: 100%;
+            max-width: 600px;
             color: white;
             text-shadow: 0px 0px 3px #000;
+            word-wrap: break-word;
+            line-height: 1.4;
         }
-
-
     }
 }
 
 .hero::before {
     content: "";
-
     position: absolute;
     inset: -12px;
     z-index: -1;
-
     background: url("../images/hero.png") center / cover no-repeat;
-
     filter: blur(1px) brightness(0.70);
-
 }
 
 .btns {
     display: flex;
     flex-direction: row;
-
-    margin-top: 6em;
-
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 3em;
     gap: 20px;
+    width: 100%;
 
-    button {
-        width: 240px;
+    & button {
+        width: 100%;
+        max-width: 240px;
         height: 50px;
     }
-
 }
 
 .btn {
@@ -192,7 +195,6 @@ span {
     background-color: var(--bright-orange);
     color: black;
     border: none;
-
     transition: .2s;
     font-family: "Ubuntu", sans-serif;
 
@@ -204,7 +206,6 @@ span {
     &:active {
         scale: .9;
         border: none;
-
         background-color: var(--mustard-yellow);
     }
 }
@@ -212,9 +213,7 @@ span {
 .btn-secondary {
     background-color: var(--white);
     color: black;
-
     border: none;
-
     transition: .2s;
 
     &:active {
@@ -225,7 +224,6 @@ span {
 .btn-logout {
     backdrop-filter: var(--white);
     color: black;
-
     border: 1px solid gray;
 
     &:active {
@@ -239,19 +237,18 @@ span {
     }
 }
 
-
 .body-content {
     box-sizing: border-box;
-
     padding-top: 40px;
     gap: 40px;
+    width: 100%;
 }
 
 .card {
-
     transition: .2s;
-
     cursor: pointer;
+    width: 100%;
+    box-sizing: border-box;
 
     &:hover {
         transform: translateY(-10px);
@@ -268,58 +265,67 @@ span {
     justify-content: center;
 
     gap: 30px;
+    row-gap: 30px;
 
-    .card {
+    width: 100%;
+
+    & .card {
         height: auto;
-
         box-sizing: border-box;
-        padding: 8px;
-
+        padding: 16px;
         min-height: 170px;
-
     }
 
+    & .row {
+        gap: 20px;
+        row-gap: 20px;
+    }
 }
 
 .trails {
     display: flex;
     flex-direction: column;
-
     margin-top: 40px;
-
     gap: 40px;
-
-    display: flex;
-    flex-direction: column;
-
     align-items: center;
     justify-content: center;
+    width: 100%;
 
-    .row {
-        width: 100%;
-
+    & .row {
         display: flex;
         flex-direction: row;
+        
+        flex-wrap: wrap;
+
+        width: 100%;
 
         justify-content: center;
-        align-items: center;
+        align-items: stretch;
 
-        gap: 40px;
+        gap: 20px;
     }
 }
 
 .call-to-action {
     display: flex;
     flex-direction: column;
-
     margin-top: 40px;
+    gap: 20px;
+    width: 100%;
+    align-items: center;
 
-    gap: 40px;
+    & form {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
 
-    form {
-        input {
-            width: 500px;
-            margin: 0px;
+        & input {
+            width: 100%;
+            max-width: 500px;
+            margin: 0;
+            box-sizing: border-box;
         }
     }
 }
@@ -327,28 +333,25 @@ span {
 .bikes {
     display: flex;
     flex-direction: row;
-
     width: 100%;
-
     align-items: center;
-
     flex-wrap: wrap;
+    gap: 20px;
+    row-gap: 20px;
 
-    gap: 40px;
-    row-gap: 40px;
-
-    .card {
+    & .card {
         display: flex;
         flex-direction: column;
+        flex: 1 1 300px;
 
-        .card-img-top {
+        & .card-img-top {
             width: 100%;
             height: 190px;
+            object-fit: cover;
         }
     }
 }
 
-/* add sorting icons to gridview sort links */
 a.asc:after,
 a.desc:after {
     content: '';
@@ -389,19 +392,9 @@ a.desc:after {
     margin: 0 0 15px 0;
 }
 
-/* align the logout "link" (button in form) of the navbar */
 .nav li>form>button.logout {
     padding-top: 7px;
     color: rgba(255, 255, 255, 0.5);
-}
-
-@media(max-width:767px) {
-    .nav li>form>button.logout {
-        display: block;
-        text-align: left;
-        width: 100%;
-        padding: 10px 0;
-    }
 }
 
 .nav>li>form>button.logout:focus,
@@ -417,18 +410,13 @@ a.desc:after {
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(10);
+        transform: translateY(-10px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
     }
-
-}
-
-body {
-    animation: fadeIn 0.6s ease-in-out;
 }
 
 @keyframes pulseThreeSteps {
@@ -454,4 +442,65 @@ body {
 
 .help-block {
     color: red;
+}
+
+@media (max-width: 768px) {
+    main {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .hero {
+        min-height: 400px;
+        border-radius: 20px;
+        padding: 15px;
+    }
+
+    .btns {
+        margin-top: 2em;
+        flex-direction: column;
+        align-items: center;
+
+        & button {
+            max-width: 100%;
+        }
+    }
+
+    .trails .row {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer>.container {
+        padding: 15px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav li>form>button.logout {
+        display: block;
+        text-align: left;
+        width: 100%;
+        padding: 10px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero {
+        min-height: 350px;
+        padding: 10px;
+    }
+
+    .btns {
+        margin-top: 1.5em;
+    }
+
+    .bikes .card {
+        flex: 1 1 100%;
+    }
 }
