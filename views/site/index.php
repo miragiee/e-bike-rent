@@ -16,7 +16,7 @@ $this->title = 'Электровелик';
             <span>Арендуйте электровелосипед и отправляйтесь туда, где слышно лес, а подъёмы становятся частью удовольствия.</span>
 
             <div class="btns">
-                <button type="button" class="btn btn-orange pulse-button">Выбрать велосипед</button>
+                <?= Html::a('Выбрать велосипед', ['bikes'], ['class' => 'btn btn-orange pulse-button']) ?>
                 <!-- <button type="button" class="btn btn-secondary">Посмотреть маршруты</button> -->
             </div>
         </div>
