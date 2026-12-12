@@ -16,7 +16,7 @@ $this->title = 'Электровелик';
             <span>Арендуйте электровелосипед и отправляйтесь туда, где слышно лес, а подъёмы становятся частью удовольствия.</span>
 
             <div class="btns">
-                <button type="button" class="btn btn-orange">Выбрать велосипед</button>
+                <button type="button" class="btn btn-orange pulse-button">Выбрать велосипед</button>
                 <button type="button" class="btn btn-secondary">Посмотреть маршруты</button>
             </div>
         </div>
@@ -117,7 +117,7 @@ $this->title = 'Электровелик';
                     <label for="exampleInputPassword1">Имя</label>
                     <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
                 </div>
-                <button type="submit" class="btn btn-orange">Отправить заявку</button>
+                <button type="submit" class="btn btn-orange pulse-button">Отправить заявку</button>
             </form>
 
         </div>
